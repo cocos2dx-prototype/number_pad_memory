@@ -18,8 +18,8 @@ static const float NUMERIC_HEIGHT = 120.0f;
 static const float NUMERIC_MARGIN_Y = 10.0f;
 static const float LABEL_NUMBER_FONT_SIZE = 50.0f;
 
-static const cocos2d::Color4F NORMAL_STATE    (34, 35, 39 , 255); // GRAY
-static const cocos2d::Color4F PLAYBACK_STATE  (251, 231, 76 , 255); // YELLOW
-static const cocos2d::Color4F PLAYINPUT_STATE (81, 207, 61 , 255); // GREEN
+static const cocos2d::Color4F NORMAL_STATE    = cocos2d::Color4F(cocos2d::Color4B(34, 35, 39 , 255));   // GRAY
+static const cocos2d::Color4F PLAYBACK_STATE  = cocos2d::Color4F(cocos2d::Color4B(251, 231, 76 , 255)); // YELLOW
+static const cocos2d::Color4F PLAYINPUT_STATE = cocos2d::Color4F(cocos2d::Color4B(81, 207, 61 , 255));  // GREEN
 
 #endif /* StyleGuide_h */

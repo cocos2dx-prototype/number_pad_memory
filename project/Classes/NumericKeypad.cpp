@@ -49,7 +49,7 @@ void NumericKeypad::update(float delta) {
 
 void NumericKeypad::onEnter() {
 	Node::onEnter();
-
+    enableTouch();
 }
 
 void NumericKeypad::onExit() {
@@ -71,12 +71,19 @@ bool NumericKeypad::onTouchBegan(Touch *touch, Event *unused_event) {
         return false;
     }
     
-    showPlayerInputMode();
-    if (_callback) {
-        _callback(_number);
+    auto touchPos = touch->getLocation();
+    Vec2 local = this->convertToNodeSpace(touchPos);
+    Rect rect(0, 0, this->getContentSize().width, this->getContentSize().height);
+    if (rect.containsPoint(local)) {
+        showPlayerInputMode();
+        if (_callback) {
+            _callback(_number);
+        }
+        
+        return true;
     }
     
-    return true;
+    return false;
 }
 
 #pragma mark - ### Private Methods ###
@@ -105,6 +112,8 @@ void NumericKeypad::initObjects() {
         pLabel->enableBold();
         _pLblNumber = pLabel;
     }
+    
+    this->setCascadeOpacityEnabled(true);
 }
 
 void NumericKeypad::_drawRectByColor(DrawNode* drawNode, Color4F color) {
@@ -142,15 +151,12 @@ void NumericKeypad::setNumber(int number) {
     }
 }
 
-void NumericKeypad::setTouchEnable(bool enable) {
-    _touchEnable = enable;
-}
-
 void NumericKeypad::registerCB(std::function<void (int)> callback) {
     _callback = callback;
 }
 
 void NumericKeypad::showNormalMode() {
+    _touchEnable = true;
     _drawRectByColor(_drawNode, NORMAL_STATE);
     _pLblNumber->setColor(Color3B::WHITE);
 }
@@ -158,11 +164,28 @@ void NumericKeypad::showNormalMode() {
 void NumericKeypad::showPlayBackMode() {
     _drawRectByColor(_drawNode, PLAYBACK_STATE);
     _pLblNumber->setColor(Color3B::BLACK);
+    this->stopAllActions();
+    this->setOpacity(0);
+    Vector<FiniteTimeAction*> listActions;
+    listActions.pushBack(FadeTo::create(0.15f, 255));
+    listActions.pushBack(DelayTime::create(0.5f));
+    listActions.pushBack(FadeTo::create(0.15f, 0));
+    listActions.pushBack(CallFunc::create([this](){
+        _drawRectByColor(_drawNode, NORMAL_STATE);
+        _pLblNumber->setColor(Color3B::WHITE);
+        this->setOpacity(255);
+    }));
+    this->runAction(Sequence::create(listActions));
 }
 
 void NumericKeypad::showPlayerInputMode() {
     _touchEnable = false;
     _drawRectByColor(_drawNode, PLAYINPUT_STATE);
     _pLblNumber->setColor(Color3B::BLACK);
+    this->stopAllActions();
+    this->setOpacity(0);
+    Vector<FiniteTimeAction*> listActions;
+    listActions.pushBack(FadeTo::create(0.15f, 255));
+    this->runAction(Sequence::create(listActions));
 }
 

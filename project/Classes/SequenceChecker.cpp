@@ -28,30 +28,39 @@ void SequenceChecker::reset() {
     std::shuffle(_sequence.begin(), _sequence.end(), rng);
 
     _currentStep = 1;
+    _currentIndex = 0;
 }
 
-SequenceChecker::CheckResult SequenceChecker::check(const std::vector<int>& input) {
-    const size_t expectedSize = static_cast<size_t>(_currentStep + 1);
-
-    if (input.size() != expectedSize) {
-        return CheckResult::Wrong;
+void SequenceChecker::nextStep() {
+    if (_currentStep < 8) {
+        ++_currentStep;
     }
 
-    for (size_t i = 0; i < expectedSize; ++i)
-    {
-        if (input[i] != _sequence[i]) {
+    _currentIndex = 0;
+}
+
+CheckResult SequenceChecker::check(const std::vector<int>& input) {
+    // Validate only newly entered values.
+    while (_currentIndex < static_cast<int>(input.size())) {
+        if (input[_currentIndex] != _sequence[_currentIndex]) {
             return CheckResult::Wrong;
         }
+
+        ++_currentIndex;
     }
 
-    // Last step completed
+    const int expectedCount = _currentStep + 1;
+
+    if (_currentIndex < expectedCount) {
+        // Need more input for this step.
+        return CheckResult::Continue;
+    }
+
     if (_currentStep == 8) {
         return CheckResult::Finished;
     }
 
-    ++_currentStep;
-
-    return CheckResult::Correct;
+    return CheckResult::StepCompleted;
 }
 
 int SequenceChecker::getCurrentStep() const {

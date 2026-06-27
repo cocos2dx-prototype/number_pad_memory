@@ -9,21 +9,15 @@
 #define SequenceChecker_hpp
 
 #include <vector>
+#include "GameDefine.h"
 
 class SequenceChecker
 {
 public:
-    enum class CheckResult
-    {
-        Correct,    // Current step completed, continue to next step
-        Finished,   // All 8 steps completed
-        Wrong       // Wrong input
-    };
-
     SequenceChecker();
 
-    // Generate a new random sequence and reset to step 1
-    void reset();
+    void reset();               // New game (new shuffle)
+    void nextStep();       // Reset validation index only
 
     // Check player's input against current step
     CheckResult check(const std::vector<int>& input);
@@ -40,6 +34,7 @@ public:
 private:
     std::vector<int> _sequence;
     int _currentStep;
+    int _currentIndex = 0;
 };
 
 #endif /* SequenceChecker_hpp */

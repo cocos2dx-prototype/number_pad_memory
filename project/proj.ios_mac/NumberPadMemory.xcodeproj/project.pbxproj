@@ -133,6 +133,7 @@
 		C8133F972FEEC6C800AC663B /* StyleGuide.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = StyleGuide.h; sourceTree = "<group>"; };
 		C8133F9C2FEECC7800AC663B /* SequenceChecker.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = SequenceChecker.hpp; sourceTree = "<group>"; };
 		C8133F9D2FEECC7800AC663B /* SequenceChecker.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SequenceChecker.cpp; sourceTree = "<group>"; };
+		C8133FA02FEED80200AC663B /* GameDefine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GameDefine.h; sourceTree = "<group>"; };
 		D44C620B132DFF330009C878 /* OpenAL.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = OpenAL.framework; path = System/Library/Frameworks/OpenAL.framework; sourceTree = SDKROOT; };
 		D44C620D132DFF430009C878 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		D44C620F132DFF4E0009C878 /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
@@ -283,6 +284,7 @@
 				46880B8519C43A87006E1F66 /* AppDelegate.h */,
 				C8133F9C2FEECC7800AC663B /* SequenceChecker.hpp */,
 				C8133F9D2FEECC7800AC663B /* SequenceChecker.cpp */,
+				C8133FA02FEED80200AC663B /* GameDefine.h */,
 			);
 			name = Classes;
 			path = ../Classes;
